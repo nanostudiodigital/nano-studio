@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NANO STUDIO — Sites web, SEO et automatisation</title>
+<meta name="description" content="Nano Studio crée des sites web modernes, rapides et optimisés pour aider les entreprises, centres de formation, commerces et PME au Maroc à gagner en visibilité et en clients." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#051327;
+    --ink-2:#071a30;
+    --panel:#0A1D36;
+    --panel-2:#0E2543;
+    --cyan:#0DDFF3;
+    --cyan-soft:rgba(13,223,243,.14);
+    --cyan-line:rgba(13,223,243,.20);
+    --paper:#EEF4F7;
+    --slate:#8399B2;
+    --slate-2:#63788f;
+    --line:rgba(255,255,255,.08);
+    --radius:16px;
+    --maxw:1180px;
+    --mono:'Space Mono',ui-monospace,monospace;
+    --sans:'Montserrat',system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--ink);
+    color:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  ::selection{background:var(--cyan);color:var(--ink)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- utility voice (monospace labels) ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{content:"//";opacity:.7}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter:blur(12px);
+    background:rgba(5,19,39,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:70px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+  .brand .logo{width:38px;height:38px;flex:none}
+  .brand b{font-weight:900}
+  .brand span{color:var(--cyan)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14px;font-weight:600;color:var(--slate);transition:color .2s}
+  .nav-links a:hover{color:var(--paper)}
+  .btn{
+    font-family:var(--sans);
+    font-weight:700;font-size:14px;
+    padding:11px 20px;border-radius:999px;
+    cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:9px;
+    transition:transform .18s ease, box-shadow .18s ease, background .2s;
+  }
+  .btn-primary{background:var(--cyan);color:#03121f;box-shadow:0 0 0 rgba(13,223,243,0)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(13,223,243,.55)}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--cyan-line)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .nav .btn{padding:9px 18px}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+  .nav-toggle svg{stroke:var(--paper)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:84px 0 64px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-40% 30% auto -10%;height:640px;
+    background:radial-gradient(closest-side,rgba(13,223,243,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .grid-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(var(--cyan-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--cyan-soft) 1px,transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 20%,transparent 75%);
+            mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 20%,transparent 75%);
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5.2vw,4rem);
+    line-height:1.04;font-weight:900;letter-spacing:-.02em;
+    margin:20px 0 18px;
+  }
+  .hero h1 .hl{color:var(--cyan);position:relative;white-space:nowrap}
+  .hero p.lead{font-size:clamp(1rem,1.4vw,1.18rem);color:var(--slate);max-width:34ch;margin-bottom:16px}
+  .hero .cursor{display:inline-block;width:3px;height:1em;background:var(--cyan);margin-left:4px;transform:translateY(3px);animation:blink 1.1s steps(2) infinite}
+  @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+  .hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .slogan{
+    font-family:var(--mono);font-size:12.5px;color:var(--slate);
+    letter-spacing:.12em;margin-top:30px;
+  }
+  .slogan b{color:var(--cyan)}
+
+  /* code window (hero signature) */
+  .code-win{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--cyan-line);
+    border-radius:var(--radius);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(13,223,243,.06) inset;
+    overflow:hidden;
+  }
+  .code-top{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+  }
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+  .code-file{margin-left:8px}
+  .code-body{padding:22px 20px;font-family:var(--mono);font-size:13px;line-height:1.9}
+  .code-body .ln{color:var(--slate-2);opacity:.55}
+  .c-key{color:#ff8ccf}.c-str{color:var(--cyan)}.c-fn{color:#a3ffca}.c-com{color:#5e7690}
+  .robot-row{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+  .robot-row .rlogo{width:52px;height:52px;flex:none}
+  .robot-row div{font-family:var(--mono);font-size:12px;color:var(--slate)}
+  .robot-row div b{color:var(--paper);font-family:var(--sans);font-weight:800;display:block;font-size:14px;letter-spacing:.04em}
+
+  /* ---------- section shell ---------- */
+  section{position:relative}
+  .sec{padding:88px 0}
+  .sec-head{max-width:56ch;margin-bottom:48px}
+  .sec-head h2{
+    font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:900;letter-spacing:-.02em;
+    margin:14px 0 12px;line-height:1.1;
+  }
+  .sec-head p{color:var(--slate);font-size:1.05rem}
+
+  /* ---------- services ---------- */
+  #services{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;position:relative;overflow:hidden;
+    transition:transform .22s ease,border-color .22s ease;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 100% at 100% 0,rgba(13,223,243,.10),transparent 55%);
+    opacity:0;transition:opacity .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--cyan-line)}
+  .card:hover::after{opacity:1}
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;
+    display:grid;place-items:center;margin-bottom:18px;
+    background:var(--cyan-soft);border:1px solid var(--cyan-line);
+  }
+  .card .ico svg{stroke:var(--cyan);width:22px;height:22px;fill:none;stroke-width:1.8}
+  .card .num{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:13px;color:var(--slate-2);opacity:.6}
+  .card h3{font-size:1.18rem;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{color:var(--slate);font-size:.96rem}
+
+  /* ---------- work / réalisations ---------- */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .work{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:var(--panel);transition:transform .22s,border-color .22s;
+  }
+  .work:hover{transform:translateY(-4px);border-color:var(--cyan-line)}
+  .work .shot{aspect-ratio:16/11;position:relative;overflow:hidden;background:var(--ink-2)}
+  .work .shot .browser{
+    position:absolute;inset:14px 14px auto 14px;height:26px;border-radius:8px 8px 0 0;
+    background:var(--panel-2);border:1px solid var(--line);border-bottom:none;
+    display:flex;align-items:center;gap:6px;padding:0 10px;
+  }
+  .work .shot .browser i{width:7px;height:7px;border-radius:50%;background:var(--slate-2);opacity:.5;display:block}
+  .work .shot .screen{
+    position:absolute;inset:40px 14px 14px 14px;border-radius:0 0 8px 8px;
+    border:1px solid var(--line);border-top:none;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .work .tag{
+    position:absolute;top:14px;right:14px;z-index:3;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);
+    background:rgba(5,19,39,.8);border:1px solid var(--cyan-line);
+    padding:4px 8px;border-radius:6px;
+  }
+  .work .meta{padding:20px 22px 24px}
+  .work .meta .k{font-family:var(--mono);font-size:11px;color:var(--slate-2);letter-spacing:.1em;text-transform:uppercase}
+  .work .meta h4{font-size:1.1rem;font-weight:800;margin:6px 0 6px}
+  .work .meta p{color:var(--slate);font-size:.9rem}
+  .work .stack{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .work .stack span{font-family:var(--mono);font-size:10.5px;color:var(--slate);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+  .note{margin-top:22px;font-size:.85rem;color:var(--slate-2);font-family:var(--mono)}
+
+  /* ---------- why ---------- */
+  #why{background:linear-gradient(180deg,var(--ink-2),var(--ink))}
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .why-card{
+    background:var(--panel);border:1px solid var(--cyan-line);border-radius:var(--radius);
+    padding:34px;position:relative;
+  }
+  .why-card .badge{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;
+    color:var(--cyan);border:1px solid var(--cyan-line);border-radius:999px;padding:7px 14px;margin-bottom:22px;
+  }
+  .why-card .rlogo{width:80px;height:80px;margin-bottom:20px}
+  .why-card h3{font-size:1.3rem;font-weight:900;margin-bottom:10px}
+  .why-card p{color:var(--slate)}
+  .why-list{display:grid;gap:22px}
+  .why-item{display:flex;gap:16px}
+  .why-item .chk{
+    flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:var(--cyan-soft);border:1px solid var(--cyan-line);
+  }
+  .why-item .chk svg{stroke:var(--cyan);width:20px;height:20px;fill:none;stroke-width:2}
+  .why-item h4{font-size:1.05rem;font-weight:800;margin-bottom:4px}
+  .why-item p{color:var(--slate);font-size:.95rem}
+
+  /* ---------- pricing ---------- */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .price{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 28px;display:flex;flex-direction:column;position:relative;
+    transition:transform .2s,border-color .2s;
+  }
+  .price:hover{transform:translateY(-4px)}
+  .price.feat{border-color:var(--cyan);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  .price .flag{position:absolute;top:-11px;left:28px;background:var(--cyan);color:#03121f;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:999px;text-transform:uppercase;font-family:var(--mono)}
+  .price .k{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+  .price .amt{font-size:2rem;font-weight:900;margin:14px 0 2px;letter-spacing:-.02em}
+  .price .amt small{font-size:.8rem;font-weight:600;color:var(--slate);font-family:var(--mono)}
+  .price .amt .cur{font-size:1rem;color:var(--slate)}
+  .price ul{list-style:none;margin:22px 0 26px;display:grid;gap:12px}
+  .price li{display:flex;gap:10px;font-size:.93rem;color:var(--slate)}
+  .price li svg{flex:none;margin-top:4px;stroke:var(--cyan);width:15px;height:15px;fill:none;stroke-width:2.4}
+  .price .btn{width:100%;justify-content:center;margin-top:auto}
+  .addons{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .addon{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+  .addon .k{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+  .addon h4{font-size:1rem;font-weight:800;margin:8px 0 4px}
+  .addon p{color:var(--slate);font-size:.86rem}
+
+  /* ---------- contact ---------- */
+  #contact{background:linear-gradient(180deg,var(--ink),#03101f)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .contact-grid h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:900;letter-spacing:-.02em;line-height:1.08;margin-bottom:16px}
+  .contact-grid .lead{color:var(--slate);font-size:1.05rem;margin-bottom:28px;max-width:40ch}
+  .contact-lines{display:grid;gap:16px}
+  .cline{display:flex;align-items:center;gap:14px}
+  .cline .ci{width:44px;height:44px;border-radius:12px;background:var(--cyan-soft);border:1px solid var(--cyan-line);display:grid;place-items:center}
+  .cline .ci svg{stroke:var(--cyan);width:20px;height:20px;fill:none;stroke-width:1.8}
+  .cline b{display:block;font-weight:700;font-size:.95rem}
+  .cline span{color:var(--slate);font-size:.9rem;font-family:var(--mono)}
+  .form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+  .field input,.field textarea{
+    width:100%;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;
+    padding:13px 15px;color:var(--paper);font-family:var(--sans);font-size:.95rem;transition:border-color .2s;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan)}
+  .field textarea{resize:vertical;min-height:110px}
+  .form .btn{width:100%;justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:40px 0}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot .brand .logo{width:32px;height:32px}
+  .foot small{color:var(--slate-2);font-family:var(--mono);font-size:12px}
+  .foot .fl{display:flex;gap:22px}
+  .foot .fl a{color:var(--slate);font-size:13px;font-weight:600}
+  .foot .fl a:hover{color:var(--cyan)}
+
+  /* ---------- reveal ---------- */
+  .rev{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .rev.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .hero .code-win{order:-1}
+    .cards,.work-grid,.price-grid,.addons{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);padding:8px 24px 20px;
+    }
+    .nav-links.open a{padding:14px 0;border-bottom:1px solid var(--line);width:100%}
+    .nav-links.open .btn{margin-top:14px;justify-content:center}
+    .nav-toggle{display:inline-flex}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rev{opacity:1;transform:none}
+  }
+
+  /* ---------- conversion-focused additions ---------- */
+  .site-preview{
+    position:relative;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--cyan-line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.75);
+  }
+  .preview-top{
+    height:44px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 15px;
+    border-bottom:1px solid var(--line);
+  }
+  .preview-url{
+    margin-left:8px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate);
+    background:var(--ink);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px 12px;
+    flex:1;
+  }
+  .preview-body{
+    min-height:390px;
+    padding:42px 34px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 80% 20%,rgba(13,223,243,.16),transparent 30%),
+      linear-gradient(145deg,var(--panel-2),var(--panel));
+  }
+  .preview-body h3{
+    font-size:clamp(1.8rem,3vw,2.55rem);
+    line-height:1.06;
+    margin:12px 0;
+    max-width:12ch;
+  }
+  .preview-body p{color:var(--slate);max-width:34ch}
+  .preview-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .preview-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    width:max-content;
+    border:1px solid var(--cyan-line);
+    background:var(--cyan-soft);
+    color:var(--cyan);
+    border-radius:999px;
+    padding:6px 11px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .preview-features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-top:28px;
+  }
+  .preview-features div{
+    border:1px solid var(--line);
+    background:rgba(5,19,39,.4);
+    border-radius:10px;
+    padding:12px 10px;
+  }
+  .preview-features b{display:block;color:var(--paper);font-size:.82rem}
+  .preview-features span{display:block;color:var(--slate);font-size:.7rem;margin-top:2px}
+  .trustbar{
+    position:relative;
+    z-index:3;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:44px;
+  }
+  .trustitem{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 15px;
+    border:1px solid var(--line);
+    background:rgba(10,29,54,.74);
+    border-radius:12px;
+    color:var(--slate);
+    font-size:.82rem;
+  }
+  .trustitem b{color:var(--paper);display:block;font-size:.84rem}
+  .trustitem svg{width:19px;height:19px;stroke:var(--cyan);fill:none;stroke-width:2;flex:none}
+  .flow-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .flow-step{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px;
+  }
+  .flow-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    right:-18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--cyan);
+    font-family:var(--mono);
+    z-index:2;
+  }
+  .flow-step span{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--cyan);
+    letter-spacing:.12em;
+  }
+  .flow-step h3{font-size:1.08rem;margin:10px 0 6px}
+  .flow-step p{color:var(--slate);font-size:.88rem}
+  .result-note{
+    margin-top:22px;
+    color:var(--slate);
+    font-size:.93rem;
+    max-width:70ch;
+  }
+  @media(max-width:900px){
+    .trustbar,.flow-grid{grid-template-columns:1fr 1fr}
+    .flow-step:not(:last-child)::after{display:none}
+  }
+  @media(max-width:560px){
+    .trustbar,.flow-grid,.preview-features{grid-template-columns:1fr}
+    .preview-body{padding:32px 22px}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="NANO STUDIO">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="9" y="14" width="30" height="24" rx="7" fill="#0A1D36" stroke="#0DDFF3" stroke-width="2"/>
+        <line x1="24" y1="7" x2="24" y2="14" stroke="#0DDFF3" stroke-width="2"/>
+        <circle cx="24" cy="6" r="2.4" fill="#0DDFF3"/>
+        <circle cx="18.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <circle cx="29.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <path d="M19 31.5c1.6 1.4 3.2 2 5 2s3.4-.6 5-2" stroke="#0DDFF3" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 22l-3 2 3 2M44 22l3 2-3 2" stroke="#0DDFF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span style="font-weight:900">NANO<b style="color:var(--cyan)"> STUDIO</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#work">Réalisations</a>
+      <a href="#why">Pourquoi nous</a>
+      <a href="#pricing">Tarifs</a>
+      <a class="btn btn-primary" href="#contact">Parlons-en</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="rev in">
+      <span class="eyebrow">Sites web • SEO • Automatisation — Rabat / Témara</span>
+      <h1>Transformez vos visiteurs en <span class="hl">clients</span>.</h1>
+      <p class="lead">Des sites web modernes, rapides et optimisés pour renforcer votre crédibilité, améliorer votre visibilité et générer davantage de contacts.<span class="cursor"></span></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.4-.9-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.3-.1.6.2.4.9 1.5 2 2.4 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.7-.9c.2-.3.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.3.1.9-.1 1.4Z"/></svg>
+          Demander un devis gratuit
+        </a>
+        <a class="btn btn-ghost" href="#work">Voir nos projets</a>
+      </div>
+      <p class="slogan"><b>Websites</b> • <b>Software</b> • <b>Automation</b> • <b>SEO</b></p>
+    </div>
+
+    <div class="site-preview rev in" aria-label="Aperçu d'un site web professionnel">
+      <div class="preview-top">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="preview-url">votreentreprise.ma</span>
+      </div>
+      <div class="preview-body">
+        <span class="preview-pill">Site professionnel • Mobile first</span>
+        <h3>Une présence en ligne qui inspire confiance.</h3>
+        <p>Présentez vos services, valorisez votre image et facilitez la prise de contact avec vos futurs clients.</p>
+        <div class="preview-actions">
+          <span class="btn btn-primary">Découvrir nos services</span>
+          <span class="btn btn-ghost">Nous contacter</span>
+        </div>
+        <div class="preview-features">
+          <div><b>Responsive</b><span>Parfait sur mobile</span></div>
+          <div><b>SEO Ready</b><span>Préparé pour Google</span></div>
+          <div><b>WhatsApp</b><span>Contact immédiat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap trustbar">
+    <div class="trustitem">
+      <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      <div><b>Devis gratuit</b>Sans engagement</div>
+    </div>
+    <div class="trustitem">
+      <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      <div><b>Livraison rapide</b>Délais annoncés dès le départ</div>
+    </div>
+    <div class="trustitem">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+      <div><b>Support inclus</b>Accompagnement après lancement</div>
+    </div>
+    <div class="trustitem">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 8 8M4 12H2m2 0 3-3"/></svg>
+      <div><b>Sans abonnement forcé</b>Maintenance optionnelle</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Services</span>
+      <h2>Des solutions simples pour développer votre activité en ligne.</h2>
+      <p>Un accompagnement clair, de la création du site jusqu'à sa visibilité sur Google et la prise de contact sur WhatsApp.</p>
+    </div>
+    <div class="cards">
+      <div class="card rev">
+        <span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <h3>Sites web professionnels</h3>
+        <p>Sites vitrines et boutiques en ligne modernes, rapides et parfaitement adaptés aux téléphones.</p>
+      </div>
+      <div class="card rev">
+        <span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>SEO &amp; visibilité locale</h3>
+        <p>Structure, contenus et optimisation locale pour aider votre entreprise à être trouvée sur Google.</p>
+      </div>
+      <div class="card rev">
+        <span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+        <h3>WhatsApp &amp; automatisation</h3>
+        <p>Boutons de contact, réponses rapides, formulaires redirigés et scénarios simples pour gagner du temps.</p>
+      </div>
+      <div class="card rev">
+        <span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#0DDFF3" stroke="none"/></svg></div>
+        <h3>Présence digitale</h3>
+        <p>Visuels, publications et cohérence de marque pour renforcer votre image sur Instagram et Facebook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK ===== -->
+<section id="work" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Projets</span>
+      <h2>Des concepts conçus pour de vrais besoins.</h2>
+      <p>Des exemples concrets pour montrer comment un site peut valoriser une activité et simplifier la prise de contact.</p>
+    </div>
+    <div class="work-grid">
+
+      <div class="work rev">
+        <div class="shot">
+          <span class="tag">Projet concept</span>
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="screen" style="background:linear-gradient(145deg,#f0dfd2,#7d4c4b)">
+            <div style="height:50%;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.75),transparent 35%)"></div>
+            <div style="padding:12px;display:grid;gap:7px">
+              <span style="height:8px;width:64%;background:#fff;border-radius:3px"></span>
+              <span style="height:6px;width:82%;background:rgba(255,255,255,.55);border-radius:3px"></span>
+              <span style="height:22px;width:42%;background:#261b1c;border-radius:6px;margin-top:4px"></span>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="k">Beauté &amp; bien-être</span>
+          <h4>Muse House</h4>
+          <p>Site vitrine élégant pour présenter les prestations, la galerie et faciliter les rendez-vous via WhatsApp.</p>
+          <div class="stack"><span>Site vitrine</span><span>Galerie</span><span>SEO</span></div>
+        </div>
+      </div>
+
+      <div class="work rev">
+        <div class="shot">
+          <span class="tag">Projet concept</span>
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="screen" style="background:linear-gradient(150deg,#edf6f4,#1c7e72)">
+            <div style="padding:14px;display:grid;gap:9px;height:100%;align-content:center">
+              <span style="height:8px;width:66%;background:#083d37;border-radius:3px"></span>
+              <span style="height:6px;width:86%;background:rgba(8,61,55,.35);border-radius:3px"></span>
+              <span style="height:6px;width:72%;background:rgba(8,61,55,.35);border-radius:3px"></span>
+              <span style="height:23px;width:40%;background:#083d37;border-radius:7px;margin-top:5px"></span>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="k">Éducation</span>
+          <h4>Centre de formation en ligne</h4>
+          <p>Site vitrine clair pour présenter le centre, ses formations, ses témoignages et ses coordonnées.</p>
+          <div class="stack"><span>5 pages</span><span>WhatsApp</span><span>Mobile</span></div>
+        </div>
+      </div>
+
+      <div class="work rev">
+        <div class="shot">
+          <span class="tag">Projet concept</span>
+          <div class="browser"><i></i><i></i><i></i></div>
+          <div class="screen" style="background:linear-gradient(150deg,#24180f,#b67837)">
+            <div style="padding:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:8px;height:100%">
+              <span style="background:rgba(255,255,255,.08);border-radius:6px"></span>
+              <span style="background:radial-gradient(circle,#e5b06d,transparent 65%);border-radius:6px"></span>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="k">Restauration</span>
+          <h4>Restaurant local</h4>
+          <p>Présentation du menu, des offres, de l'emplacement et commande rapide par WhatsApp.</p>
+          <div class="stack"><span>Menu</span><span>Google Maps</span><span>WhatsApp</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="note">// Projets conceptuels réalisés pour démontrer l'approche et les possibilités de NANO STUDIO.</p>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section id="why" class="sec">
+  <div class="wrap why-grid">
+    <div class="why-card rev">
+      <svg class="rlogo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="9" y="14" width="30" height="24" rx="7" fill="#0E2543" stroke="#0DDFF3" stroke-width="2"/>
+        <line x1="24" y1="7" x2="24" y2="14" stroke="#0DDFF3" stroke-width="2"/>
+        <circle cx="24" cy="6" r="2.4" fill="#0DDFF3"/>
+        <circle cx="18.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <circle cx="29.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <path d="M19 31.5c1.6 1.4 3.2 2 5 2s3.4-.6 5-2" stroke="#0DDFF3" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="badge">Une ingénieure logicielle derrière chaque projet</span>
+      <h3>Le sur-mesure, au service de vos résultats.</h3>
+      <p>Chaque site est pensé autour de votre activité, de vos clients et de vos objectifs : crédibilité, visibilité et prise de contact.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item rev">
+        <div class="chk"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <div><h4>Rapide et mobile</h4><p>Une expérience fluide sur téléphone et ordinateur pour ne perdre aucun visiteur.</p></div>
+      </div>
+      <div class="why-item rev">
+        <div class="chk"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/></svg></div>
+        <div><h4>Image professionnelle</h4><p>Un design cohérent qui inspire confiance et valorise votre activité dès la première visite.</p></div>
+      </div>
+      <div class="why-item rev">
+        <div class="chk"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 8 8M4 12H2m2 0 3-3M12 6v6l4 2"/></svg></div>
+        <div><h4>Accompagnement personnalisé</h4><p>Un interlocuteur unique, des explications simples et un suivi clair jusqu'à la mise en ligne.</p></div>
+      </div>
+      <div class="why-item rev">
+        <div class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div><h4>SEO dès le départ</h4><p>Une structure propre, des titres adaptés et les bases nécessaires pour être compris par Google.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section id="results" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Résultats</span>
+      <h2>Un site n'est pas seulement une vitrine. C'est un outil commercial.</h2>
+      <p>Chaque élément est pensé pour guider le visiteur vers une action claire.</p>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step rev"><span>01</span><h3>Visibilité</h3><p>Votre activité devient accessible en ligne, à toute heure.</p></div>
+      <div class="flow-step rev"><span>02</span><h3>Confiance</h3><p>Un site professionnel rassure et valorise votre image.</p></div>
+      <div class="flow-step rev"><span>03</span><h3>Contacts</h3><p>WhatsApp, e-mail et formulaires rendent l'échange simple.</p></div>
+      <div class="flow-step rev"><span>04</span><h3>Clients</h3><p>Plus de visiteurs qualifiés peuvent passer à l'action.</p></div>
+    </div>
+    <p class="result-note rev">L'objectif n'est pas simplement de mettre votre activité en ligne, mais de créer une présence digitale utile, claire et orientée vers vos objectifs.</p>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Choisissez le niveau d'accompagnement adapté.</h2>
+      <p>Des offres transparentes, ajustées au périmètre réel de chaque projet.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price rev">
+        <span class="k">Lancement digital</span>
+        <div class="amt">4 900<small> MAD</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Site Business jusqu'à 5 pages</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>SEO local + Google Business</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp Business configuré</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>1 mois de réseaux sociaux offert</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Choisir Lancement</a>
+      </div>
+
+      <div class="price feat rev">
+        <span class="flag">Recommandé</span>
+        <span class="k">Pack Business</span>
+        <div class="amt">2 500<small> MAD</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Site professionnel jusqu'à 5 pages</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Design moderne et responsive</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Galerie + formulaire de contact</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp + réseaux sociaux</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>SEO de base + mise en ligne</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Choisir Business</a>
+      </div>
+
+      <div class="price rev">
+        <span class="k">E-commerce</span>
+        <div class="amt"><span class="cur">dès </span>6 000<small> MAD</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Boutique en ligne complète</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Catalogue, panier et commandes</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Paiement selon les besoins</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Interface de gestion</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Choisir E-commerce</a>
+      </div>
+
+    </div>
+    <div class="addons">
+      <div class="addon rev"><span class="k">+ Option</span><h4>SEO local</h4><p>Optimisation Google et accompagnement mensuel selon vos objectifs.</p></div>
+      <div class="addon rev"><span class="k">+ Option</span><h4>Automatisation WhatsApp</h4><p>Réponses rapides, formulaires redirigés et scénarios simples.</p></div>
+      <div class="addon rev"><span class="k">+ Option</span><h4>Maintenance</h4><p>Sauvegardes, mises à jour et corrections mineures à partir de 200 MAD/mois.</p></div>
+    </div>
+    <p class="note">// Nom de domaine, hébergement et besoins spécifiques précisés dans le devis personnalisé.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="sec">
+  <div class="wrap contact-grid">
+    <div class="rev">
+      <span class="eyebrow">Contact</span>
+      <h2>Obtenez votre devis gratuit.</h2>
+      <p class="lead">Décrivez votre activité et votre besoin. Vous recevrez une réponse claire, une proposition adaptée et un tarif sans engagement.</p>
+      <div class="contact-lines">
+        <div class="cline">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg></div>
+          <div><b>WhatsApp</b><span>+212 6 04 65 77 16</span></div>
+        </div>
+        <div class="cline">
+          <div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><b>Email</b><span>nanostudio.digital@gmail.com</span></div>
+        </div>
+        <div class="cline">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 22s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Zone</b><span>Témara · Rabat · Maroc</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="form rev">
+      <div class="field"><label for="f-name">Nom</label><input id="f-name" type="text" placeholder="Votre nom" /></div>
+      <div class="field"><label for="f-phone">Téléphone / WhatsApp</label><input id="f-phone" type="tel" placeholder="06 …" /></div>
+      <div class="field"><label for="f-msg">Votre projet</label><textarea id="f-msg" placeholder="Exemple : site vitrine pour un centre de formation…"></textarea></div>
+      <button class="btn btn-primary" id="sendBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Envoyer sur WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="9" y="14" width="30" height="24" rx="7" fill="#0A1D36" stroke="#0DDFF3" stroke-width="2"/>
+        <line x1="24" y1="7" x2="24" y2="14" stroke="#0DDFF3" stroke-width="2"/>
+        <circle cx="24" cy="6" r="2.4" fill="#0DDFF3"/>
+        <circle cx="18.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <circle cx="29.5" cy="25" r="2.6" fill="#0DDFF3"/>
+        <path d="M19 31.5c1.6 1.4 3.2 2 5 2s3.4-.6 5-2" stroke="#0DDFF3" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span style="font-weight:900">NANO<b style="color:var(--cyan)"> STUDIO</b></span>
+    </div>
+    <div class="fl">
+      <a href="#services">Services</a>
+      <a href="#work">Réalisations</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <small>© <span id="yr"></span> NANO STUDIO · Des solutions digitales qui aident les entreprises à grandir.</small>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // mobile nav
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rev').forEach(el => io.observe(el));
+
+  // contact -> WhatsApp
+  const WA_NUMBER = '212604657716';
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const n = document.getElementById('f-name').value.trim();
+    const p = document.getElementById('f-phone').value.trim();
+    const m = document.getElementById('f-msg').value.trim();
+
+    if (!n || !m) {
+      alert('Merci d’indiquer votre nom et de décrire brièvement votre projet.');
+      return;
+    }
+
+    const txt = [
+      'Bonjour NANO STUDIO !',
+      '',
+      `Nom : ${n}`,
+      `Téléphone : ${p || 'Non renseigné'}`,
+      '',
+      `Projet : ${m}`
+    ].join('\n');
+
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
